@@ -18,7 +18,7 @@ from prompt_refine import run_reason_phase_df, run_refine_hbm_phase_df
 # ---------------------------
 MAX_ROUNDS = 10
 RESULT_JSON = "result.json"
-BATCH_SIZE = 500  # 배치 크기 추가 - 한 번에 처리할 샘플 수
+BATCH_SIZE = int(os.getenv("BATCH_SIZE", "500"))  # 환경 변수에서 읽기 (기본값: 500)
 
 QUESTION_TEXT = (
     "Please answer the following yes-or-no question about your intention to receive the COVID-19 vaccine.\n"

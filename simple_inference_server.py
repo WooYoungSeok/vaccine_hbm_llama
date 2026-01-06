@@ -14,7 +14,7 @@ import uvicorn
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
 # 설정
-MODEL_NAME = os.getenv("MODEL_NAME", "meta-llama/Llama-3.1-8B-Instruct")
+MODEL_NAME = os.getenv("MODEL_NAME", "meta-llama/Llama-3.1-70B-Instruct")
 PORT = int(os.getenv("PORT", "8000"))
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 

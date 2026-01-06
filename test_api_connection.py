@@ -12,7 +12,7 @@ async def test_connection():
     # 환경 변수 확인
     base_url = os.getenv("OPENAI_BASE_URL", "http://localhost:8000/v1")
     api_key = os.getenv("OPENAI_API_KEY", "EMPTY")
-    model = os.getenv("OPENAI_MODEL", "meta-llama/Llama-3.1-8B-Instruct")
+    model = os.getenv("OPENAI_MODEL", "meta-llama/Llama-3.1-70B-Instruct")
     
     print("=" * 60)
     print("API 연결 테스트")

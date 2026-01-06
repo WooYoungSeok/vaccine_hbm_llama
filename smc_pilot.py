@@ -14,7 +14,7 @@ client = AsyncOpenAI(
     api_key=os.getenv("OPENAI_API_KEY", "EMPTY"),
 )
 
-MODEL = os.getenv("OPENAI_MODEL", "meta-llama/Llama-3.1-8B-Instruct")
+MODEL = os.getenv("OPENAI_MODEL", "meta-llama/Llama-3.1-70B-Instruct")
 MAX_CONCURRENCY = int(os.getenv("MAX_CONCURRENCY", "50"))
 semaphore = asyncio.Semaphore(MAX_CONCURRENCY)
 
@@ -51,14 +51,14 @@ QUESTION_BANK: Dict[str, str] = {
     "HBM-Bar5": "On a scale of 1 to 5, where:\n 1 means 'Strongly Disagree', 2 means 'Disagree', 3 means 'Neither Agree nor Disagree',\n4 means 'Agree', and 5 means 'Strongly Agree',\nplease indicate your level of agreement with the following statement:\n'I am concerned about the long-term side effects of the COVID-19 vaccination.'",
     "HBM-Eff1": "On a scale of 1 to 5, where:\n 1 means 'Strongly Disagree', 2 means 'Disagree', 3 means 'Neither Agree nor Disagree',\n4 means 'Agree', and 5 means 'Strongly Agree',\nplease indicate your level of agreement with the following statement:\n'I know I can get a COVID-19 vaccination if I really want to.'",
     "HBM-Eff2": "On a scale of 1 to 5, where:\n 1 means 'Strongly Disagree', 2 means 'Disagree', 3 means 'Neither Agree nor Disagree',\n4 means 'Agree', and 5 means 'Strongly Agree',\nplease indicate your level of agreement with the following statement:\n'I can make an appointment for a COVID-19 vaccination.'",
-    "HBM-Eff3": "On a scale of 1 to 5, where:\n 1 means 'Strongly Disagree', 2 means 'Disagree', 3 means 'Neither Agree nor Disagree',\n4 means 'Agree', and 5 means 'Strongly Agree',\nplease indicate your level of agreement with the following statement:\n'I can get a COVID-19 vaccination even if I don’t know what to expect.'",
+    "HBM-Eff3": "On a scale of 1 to 5, where:\n 1 means 'Strongly Disagree', 2 means 'Disagree', 3 means 'Neither Agree nor Disagree',\n4 means 'Agree', and 5 means 'Strongly Agree',\nplease indicate your level of agreement with the following statement:\n'I can get a COVID-19 vaccination even if I don't know what to expect.'",
     "Vacc_Int": "Please answer the following yes-or-no question about your intention to receive the COVID-19 vaccine.\n\"Do you intend to get vaccinated against COVID-19?\"\nRespond by selecting one number:\n1 = Yes\n2 = No",
 }
 
 SYSTEM_NUMERIC = (
     "Imagine that you are a real person with the provided persona. "
     "Answer the following question with a SINGLE INTEGER ONLY. "
-    "For Likert items, return 1–5. For Vacc_Int, return 1 or 2. "
+    "For Likert items, return 1-5. For Vacc_Int, return 1 or 2. "
     "NO explanations."
 )
 
@@ -72,9 +72,14 @@ async def _ask_numeric(persona_text: str, q_text: str, max_tokens: int = 32) -> 
     return content.strip()
 
 async def _answer_all_for_one(id_val: Any, persona_text: str, qbank: Dict[str, str]) -> Dict[str, Any]:
+    # 🚀 수정: 15개 질문을 병렬로 처리 (순차 → 병렬)
+    tasks = [_ask_numeric(persona_text, qtxt) for qid, qtxt in qbank.items()]
+    answers = await asyncio.gather(*tasks)
+    
     results = {}
-    for qid, qtxt in qbank.items():
-        results[qid] = await _ask_numeric(persona_text, qtxt)
+    for (qid, qtxt), answer in zip(qbank.items(), answers):
+        results[qid] = answer
+    
     out = {"id": id_val}
     out.update(results)
     return out
