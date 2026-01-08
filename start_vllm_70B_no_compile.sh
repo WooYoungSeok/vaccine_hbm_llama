@@ -29,7 +29,7 @@ echo "서버 시작 중..."
 echo ""
 
 # compilation 비활성화로 디스크 공간 절약
-vllm serve meta-llama/Llama-3.1-70B-Instruct \
+vllm serve meta-llama/Llama-3.1-8B-Instruct \
   --host 0.0.0.0 \
   --port 8000 \
   --tensor-parallel-size 2 \

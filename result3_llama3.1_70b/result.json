@@ -1,0 +1,92 @@
+[
+  {
+    "round": 1,
+    "timestamp": "2026-01-07 12:34:33",
+    "total": 5000,
+    "comparable": 5000,
+    "correct": 3561,
+    "wrong": 1439,
+    "accuracy": 0.7122
+  },
+  {
+    "round": 2,
+    "timestamp": "2026-01-07 13:15:53",
+    "total": 5000,
+    "comparable": 5000,
+    "correct": 4182,
+    "wrong": 818,
+    "accuracy": 0.8364
+  },
+  {
+    "round": 3,
+    "timestamp": "2026-01-07 13:38:57",
+    "total": 5000,
+    "comparable": 5000,
+    "correct": 4614,
+    "wrong": 386,
+    "accuracy": 0.9228
+  },
+  {
+    "round": 4,
+    "timestamp": "2026-01-07 13:50:05",
+    "total": 5000,
+    "comparable": 5000,
+    "correct": 4828,
+    "wrong": 172,
+    "accuracy": 0.9656
+  },
+  {
+    "round": 5,
+    "timestamp": "2026-01-07 13:55:18",
+    "total": 5000,
+    "comparable": 5000,
+    "correct": 4935,
+    "wrong": 65,
+    "accuracy": 0.987
+  },
+  {
+    "round": 6,
+    "timestamp": "2026-01-07 13:57:34",
+    "total": 5000,
+    "comparable": 5000,
+    "correct": 4970,
+    "wrong": 30,
+    "accuracy": 0.994
+  },
+  {
+    "round": 7,
+    "timestamp": "2026-01-07 13:58:52",
+    "total": 5000,
+    "comparable": 5000,
+    "correct": 4984,
+    "wrong": 16,
+    "accuracy": 0.9968
+  },
+  {
+    "round": 8,
+    "timestamp": "2026-01-07 13:59:44",
+    "total": 5000,
+    "comparable": 5000,
+    "correct": 4995,
+    "wrong": 5,
+    "accuracy": 0.999
+  },
+  {
+    "round": 9,
+    "timestamp": "2026-01-07 14:00:21",
+    "total": 5000,
+    "comparable": 5000,
+    "correct": 4997,
+    "wrong": 3,
+    "accuracy": 0.9994
+  },
+  {
+    "round": 10,
+    "timestamp": "2026-01-07 14:00:49",
+    "total": 5000,
+    "comparable": 5000,
+    "correct": 4997,
+    "wrong": 3,
+    "accuracy": 0.9994
+  }
+]

@@ -14,7 +14,7 @@ client = AsyncOpenAI(
     api_key=os.getenv("OPENAI_API_KEY", "EMPTY"),
 )
 
-MODEL = os.getenv("OPENAI_MODEL", "meta-llama/Llama-3.1-70B-Instruct")
+MODEL = os.getenv("OPENAI_MODEL", "meta-llama/Llama-3.1-8B-Instruct")
 MAX_CONCURRENCY = int(os.getenv("MAX_CONCURRENCY", "50"))
 semaphore = asyncio.Semaphore(MAX_CONCURRENCY)
 
